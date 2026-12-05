@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Julio Zuñiga | Animador Digital 3D & Motion Graphics</title>
+  <meta name="description" content="Animador digital con 9+ años de experiencia. Animación 2D y 3D, motion graphics y visualización de producto. Dale vida a tus ideas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ============ Tokens de color (estilo Nvidia: verde, negro, blanco) ============ */
+    :root {
+      --green: #00A86B;
+      --green-hover: #008F5A;
+      --green-dark: #006B44;
+      --black: #0A0A0A;
+      --black-soft: #121212;
+      --card: #161616;
+      --white: #FFFFFF;
+      --off-white: #F5F5F5;
+      --gray: #E5E5E5;
+      --muted: #8A8A8A;
+      --text: #FFFFFF;
+      --text-dim: #B3B3B3;
+      --radius: 12px;
+      --shadow: 0 20px 40px -10px rgba(0,0,0,0.6);
+      --transition: 0.35s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ============ Utilidades ============ */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 4rem;
+    }
+
+    .section-header .kicker {
+      display: inline-block;
+      color: var(--green);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: var(--text-dim);
+      font-size: 1.1rem;
+    }
+
+    /* ============ Navbar ============ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.25rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: var(--transition);
+    }
+
+    .logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo .mark {
+      width: 26px; height: 26px;
+      background: var(--green);
+      border-radius: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    .btn-cta {
+      background: var(--green);
+      color: var(--black);
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .btn-cta:hover {
+      background: var(--green-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0, 168, 107, 0.35);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* ============ Hero ============ */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 30%, #141414 0%, var(--black) 70%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: -20%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><circle cx="200" cy="200" r="180" fill="none" stroke="rgba(0,168,107,0.08)" stroke-width="2"/></svg>') repeat;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      padding: 0 1.5rem;
+      max-width: 900px;
+    }
+
+    .hero .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0, 168, 107, 0.12);
+      color: var(--green);
+      border: 1px solid rgba(0, 168, 107, 0.25);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 1.25rem;
+      letter-spacing: -1.5px;
+    }
+
+    .hero h1 .accent {
+      color: var(--green);
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+      color: var(--text-dim);
+      max-width: 620px;
+      margin: 0 auto 2.25rem;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1rem 2rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--black);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 168, 107, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    /* ============ About / Carta de presentación ============ */
+    .about {
+      position: relative;
+      background: var(--black-soft);
+    }
+
+    .about::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; width: 600px; height: 600px;
+      background: radial-gradient(circle at top right, rgba(0,168,107,0.08), transparent 50%);
+      pointer-events: none;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2rem, 3vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text h2 .accent { color: var(--green); }
+
+    .about-text .lead {
+      font-size: 1.15rem;
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .about-text .lead b { color: var(--white); }
+
+    .stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat-item .number {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .stat-item .label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 0.25rem;
+    }
+
+    .about-visual {
+      position: relative;
+      height: 420px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-visual .placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .about-visual .badge-abs {
+      position: absolute;
+      bottom: 1.5rem; left: 1.5rem;
+      background: var(--black);
+      color: var(--green);
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      border: 1px solid rgba(0,168,107,0.3);
+      box-shadow: var(--shadow);
+    }
+
+    /* ============ Servicios ============ */
+    .services {
+      background: var(--black);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .service-card {
+      background: var(--black-soft);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--green), transparent);
+      transform: scaleX(0);
+      transition: var(--transition);
+      transform-origin: left;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,168,107,0.25);
+      box-shadow: var(--shadow);
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-card .icon {
+      width: 48px; height: 48px;
+      background: rgba(0,168,107,0.1);
+      color: var(--green);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* ============ Proyectos seleccionados ============ */
+    .portfolio {
+      background: var(--black-soft);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 300px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,168,107,0.3);
+    }
+
+    .project-card .thumb {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+
+    .project-card .thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .project-card:hover .thumb::after { opacity: 1; }
+
+    .project-card .thumb svg {
+      width: 40px; height: 40px;
+      color: var(--green);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: var(--transition);
+    }
+
+    .project-card:hover .thumb svg { opacity: 1; transform: translateY(0); }
+
+    .project-card .info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.25rem;
+      background: linear-gradient(to top, rgba(10,10,10,0.9), transparent);
+      transform: translateY(100%);
+      transition: var(--transition);
+    }
+
+    .project-card:hover .info { transform: translateY(0); }
+
+    .project-card .tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--green);
+      margin-bottom: 0.35rem;
+    }
+
+    .project-card h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .portfolio-controls {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      color: var(--text-dim);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+      background: rgba(0,168,107,0.1);
+    }
+
+    /* ============ Proceso ============ */
+    .process {
+      background: var(--black);
+    }
+
+    .process-steps {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .step {
+      flex: 1 1 250px;
+      background: var(--black-soft);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .step:hover {
+      border-color: rgba(0,168,107,0.25);
+      transform: translateY(-4px);
+    }
+
+    .step-number {
+      position: absolute;
+      top: -12px; left: 20px;
+      background: var(--green);
+      color: var(--black);
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 0.15rem 0.85rem;
+      border-radius: 30px;
+      box-shadow: 0 4px 12px rgba(0,168,107,0.35);
+    }
+
+    .step h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 1rem 0 0.75rem;
+    }
+
+    .step p {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* ============ CTA final ============ */
+    .cta-final {
+      background: linear-gradient(135deg, var(--black) 0%, var(--black-soft) 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 4rem 3rem;
+      text-align: center;
+      margin-top: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-final::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%; width: 200%; height: 200%;
+      background: radial-gradient(circle at center, rgba(0,168,107,0.06), transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-final h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-final p {
+      color: var(--text-dim);
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 2;
+      line-height: 1.7;
+    }
+
+    /* ============ Footer ============ */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 4rem 0 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .logo {
+      font-size: 1.3rem;
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 1rem;
+      max-width: 300px;
+      line-height: 1.7;
+    }
+
+    .footer-col h5 {
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col li { margin-bottom: 0.75rem; }
+
+    .footer-col a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .footer-col a:hover { color: var(--green); }
+
+    .socials {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .socials a {
+      width: 36px; height: 36px;
+      background: var(--black-soft);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white);
+      font-size: 1.1rem;
+      transition: var(--transition);
+    }
+
+    .socials a:hover {
+      background: var(--green);
+      color: var(--black);
+      border-color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* ============ Botón volver arriba ============ */
+    .back-to-top {
+      position: fixed;
+      right: 2rem; bottom: 2rem;
+      width: 48px; height: 48px;
+      background: var(--green);
+      color: var(--black);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      opacity: 0; visibility: 0;
+      transition: var(--transition);
+      z-index: 999;
+      box-shadow: 0 8px 20px rgba(0,168,107,0.35);
+    }
+
+    .back-to-top.show { opacity: 1; visibility: visible; }
+
+    .back-to-top:hover { background: var(--green-hover); transform: translateY(-2px); }
+
+    /* ============ Responsive ============ */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .mobile-toggle { display: block; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-visual { height: 320px; }
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-steps { gap: 1rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-actions { flex-direction: column; align-items: center; }
+      .hero-actions .btn { width: 100%; max-width: 300px; justify-content: center; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .section { padding: 70px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ Navbar ============ -->
+  <nav class="navbar">
+    <a href="#" class="logo">
+      <div class="mark"></div>
+      J<span style="color:var(--green)">Z</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#inicio">Home</a></li>
+      <li><a href="#sobre">About</a></li>
+      <li><a href="#servicios">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#proceso">Process</a></li>
+      <li><a href="#contacto">Contact</a></li>
+    </ul>
+    <a href="#contacto" class="btn-cta">Get in Touch</a>
+    <button class="mobile-toggle" id="mobileToggle">☰</button>
+  </nav>
+
+  <!-- ============ Hero ============ -->
+  <header class="hero" id="inicio">
+    <div class="hero-content">
+      <div class="badge">Creative Studio • 3D Animation</div>
+      <h1>MAKE IDEAS <span class="accent">MOVE.</span></h1>
+      <p>A creative studio turning bold ideas into powerful digital experiences. 3D animation, motion graphics, and product visualization that captivate and convert.</p>
+      <div class="hero-actions">
+        <a href="#servicios" class="btn btn-outline">See Our Work</a>
+        <a href="#contacto" class="btn btn-primary">Get in Touch →</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ About / Carta de presentación ============ -->
+  <section class="about section" id="sobre">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>About <span class="accent">Julio Zuñiga</span></h2>
+          <p class="lead">
+            <b>Julio Zuñiga — Animador Digital con más de <b>9 años</b> de experiencia</b> dando vida a conceptos a través de la animación 2D y 3D, motion graphics y visualización de producto. Desde el concepto hasta la entrega final, creo contenido visual que comunica, cautiva y genera resultados reales.
+          </p>
+          <p class="lead">
+            Me especializo en <b>animación 2D y 3D</b>, <b>motion graphics</b> para comerciales y contenido corporativo, <b>visualización 3D de producto</b> para e-commerce y catálogos, y producción <b>3D integral</b> (modelado, texturado, iluminación, animación y render final). Trabajo de principio a fin con cada cliente para asegurar que cada proyecto no solo se vea excepcional, sino que también impulse su marca.
+          </p>
+          <div class="stats">
+            <div class="stat-item">
+              <div class="number">9+</div>
+              <div class="label">Years Experience</div>
+            </div>
+            <div class="stat-item">
+              <div class="number">2D / 3D</div>
+              <div class="label">Animation</div>
+            </div>
+            <div class="stat-item">
+              <div class="number">100%</div>
+              <div class="label">Custom Work</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-visual">
+          <div class="placeholder">[Foto de referencia / Reel]</div>
+          <div class="badge-abs">Digital Animator • Julio Zuñiga</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Servicios ============ -->
+  <section class="services section" id="servicios">
+    <div class="container">
+      <div class="section-header">
+        <div class="kicker">Our Services</div>
+        <h2>From concept to creation — <span class="accent">we do it all.</span></h2>
+        <p>Servicios de animación y visualización 3D diseñados para destacar tu marca en un mercado competitivo.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="icon">⬢</div>
+          <h3>3D Animation & Motion Graphics</h3>
+          <p>Piezas animadas 2D y 3D que explican, venden y emocionan. Ideales para redes sociales, comerciales, intros y contenido corporativo de alto impacto.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">📦</div>
+          <h3>Product Visualization</h3>
+          <p>Renders 3D realistas de productos listos para e-commerce, catálogos y presentaciones. Iluminación profesional y materiales fieles a la realidad.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">🎬</div>
+          <h3>General 3D Production</h3>
+          <p>Acompaño tu proyecto de principio a fin: modelado, texturado, iluminación, animación y render final. Producción 3D integral bajo un mismo techo.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">🎨</div>
+          <h3>Branding & Visual Identity</h3>
+          <p>Identidades visuales en movimiento. Logos animados, piezas de marca y campañas creativas que posicionan tu empresa en la mente de tu audiencia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Portfolio ============ -->
+  <section class="portfolio section" id="portfolio">
+    <div class="container">
+      <div class="section-header">
+        <div class="kicker">Selected Projects</div>
+        <h2>Ideas We've <span class="accent">Brought to Life.</span></h2>
+        <p>Una selección de trabajos recientes en animación 3D, motion graphics y visualización de producto.</p>
+      </div>
+
+      <div class="portfolio-controls">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">3D Animation</button>
+        <button class="filter-btn">Motion Graphics</button>
+        <button class="filter-btn">Product Viz</button>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="project-card">
+          <div class="thumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><path d="M3 9l18-18"/></svg>
+            <div class="placeholder">[Visual Identity]</div>
+          </div>
+          <div class="info">
+            <div class="tag">Branding</div>
+            <h4>Visual Identity Campaign</h4>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="thumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2" ry="2"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01"/></svg>
+            <div class="placeholder">[Digital Experience]</div>
+          </div>
+          <div class="info">
+            <div class="tag">Motion Graphics</div>
+            <h4>Digital Experience Web</h4>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="thumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.24 12.24a6 6 0 00-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 4h3a2 2 0 012 2v1"/></svg>
+            <div class="placeholder">[Creative Campaign]</div>
+          </div>
+          <div class="info">
+            <div class="tag">3D Product</div>
+            <h4>Creative Campaign Ads</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Proceso ============ -->
+  <section class="process section" id="proceso">
+    <div class="container">
+      <div class="section-header">
+        <div class="kicker">Our Process</div>
+        <h2>A Simple Process. <span class="accent">A Big Impact.</span></h2>
+        <p>Tres pasos para llevar tu idea del concepto a la realidad, sin complicaciones.</p>
+      </div>
+
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-number">01</div>
+          <h4>Discover</h4>
+          <p>Entendemos tu visión, objetivos y audiencia. Definimos el concepto y el estilo visual que mejor representa tu marca.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <h4>Create</h4>
+          <p>Modelamos, animamos y renderizamos con precisión. Cada detalle se cuida para que el resultado final supere tus expectativas.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <h4>Deliver</h4>
+          <p>Entregas profesionales en los plazos acordados, listas para publicar en cualquier plataforma. Tu éxito es nuestra prioridad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA final ============ -->
+  <div class="cta-final">
+    <h2>Let's Create Something <span class="accent">Extraordinary</span> Together.</h2>
+    <p>Have a project in mind? Let's turn your ideas into powerful digital experiences.</p>
+    <a href="#contacto" class="btn btn-primary">Get in Touch →</a>
+  </div>
+
+  <!-- ============ Footer ============ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <div class="mark"></div>
+            J<span style="color:var(--green)">Z</span>
+          </a>
+          <p>Animador digital con 9+ años de experiencia en animación 2D y 3D, motion graphics y visualización de producto.</p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#servicios">3D Animation</a></li>
+            <li><a href="#servicios">Motion Graphics</a></li>
+            <li><a href="#servicios">Product Visualization</a></li>
+            <li><a href="#servicios">General 3D Production</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <ul>
+            <li><a href="#contacto">Contact</a></li>
+            <li><a href="#sobre">About</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+          </ul>
+          <div class="socials">
+            <a href="#" aria-label="Instagram">⌘</a>
+            <a href="#" aria-label="Behance">⌘</a>
+            <a href="#" aria-label="LinkedIn">⌘</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Julio Zuñiga. All rights reserved.</p>
+        <p>Dream • Design • Animate</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ Back to top ============ -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script>
+    // ============ Navbar scroll effect ============
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.style.padding = '0.8rem 5%';
+        navbar.style.background = 'rgba(10, 10, 10, 0.95)';
+      } else {
+        navbar.style.padding = '1.25rem 5%';
+        navbar.style.background = 'rgba(10, 10, 10, 0.85)';
+      }
+    });
+
+    // ============ Back to top ============
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) backToTop.classList.add('show');
+      else backToTop.classList.remove('show');
+    });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ============ Mobile menu toggle ============
+    const toggle = document.getElementById('mobileToggle');
+    const navLinks = document.querySelector('.nav-links');
+    let menuOpen = false;
+    toggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      navLinks.style.display = menuOpen ? 'flex' : 'none';
+      navLinks.style.position = 'absolute';
+      navLinks.style.top = '100%';
+      navLinks.style.left = '0';
+      navLinks.style.right = '0';
+      navLinks.style.background = 'rgba(10,10,10,0.98)';
+      navLinks.style.flexDirection = 'column';
+      navLinks.style.padding = '2rem 5%';
+      navLinks.style.gap = '1.5rem';
+      navLinks.style.borderTop = '1px solid rgba(255,255,255,0.06)';
+    });
+
+    // ============ Smooth scroll for nav links ============
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        if (menuOpen) { menuOpen = false; navLinks.style.display = 'none'; }
+      });
+    });
+
+    // ============ Portfolio filter ============
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.textContent.trim();
+        cards.forEach(card => {
+          const tag = card.querySelector('.tag').textContent.trim();
+          if (filter === 'All' || tag === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
