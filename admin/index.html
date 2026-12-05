@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Julio Zuñiga — Panel de Administración</title>
+  <meta name="description" content="CMS para gestionar el portafolio de Julio Zuñiga" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ============ Tokens (estilo Nvidia: verde, negro, blanco) ============ */
+    :root {
+      --green: #00A86B;
+      --green-hover: #008F5A;
+      --green-dark: #006B44;
+      --black: #0A0A0A;
+      --black-soft: #121212;
+      --card: #161616;
+      --white: #FFFFFF;
+      --off-white: #F5F5F5;
+      --gray: #E5E5E5;
+      --muted: #8A8A8A;
+      --text: #FFFFFF;
+      --text-dim: #B3B3B3;
+      --danger: #FF4D4D;
+      --warning: #F5A623;
+      --radius: 12px;
+      --shadow: 0 20px 40px -10px rgba(0,0,0,0.6);
+      --transition: 0.3s ease;
+      --sidebar-width: 260px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    /* ============ Layout ============ */
+    .app {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ============ Sidebar ============ */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--black-soft);
+      border-right: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      transition: var(--transition);
+    }
+
+    .sidebar-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .sidebar-header .mark {
+      width: 24px; height: 24px;
+      background: var(--green);
+      border-radius: 6px;
+    }
+
+    .sidebar-header .brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--white);
+    }
+
+    .sidebar-header .brand span { color: var(--green); }
+
+    .nav-menu {
+      list-style: none;
+      padding: 1rem;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      margin-bottom: 0.5rem;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius);
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .nav-link:hover {
+      background: rgba(255,255,255,0.05);
+      color: var(--white);
+    }
+
+    .nav-link.active {
+      background: var(--green);
+      color: var(--black);
+      border-color: var(--green);
+    }
+
+    .nav-link .icon {
+      width: 20px;
+      text-align: center;
+    }
+
+    .sidebar-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .btn-logout {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+
+    .btn-logout:hover {
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* ============ Main Content ============ */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 2rem 3rem;
+      position: relative;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .topbar h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--black);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: var(--white);
+    }
+
+    .btn-danger:hover { background: #e63939; }
+
+    .btn-success {
+      background: var(--green);
+      color: var(--black);
+    }
+
+    .btn-success:hover { background: var(--green-hover); }
+
+    /* ============ Panels ============ */
+    .panel {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .panel-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .panel-title .icon { color: var(--green); }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    /* ============ Form ============ */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--black-soft);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      color: var(--white);
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+
+    .form-control::placeholder { color: var(--muted); }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* ============ Image Upload ============ */
+    .image-upload {
+      border: 2px dashed rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      background: var(--black-soft);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .image-upload:hover {
+      border-color: var(--green);
+      background: rgba(0,168,107,0.05);
+    }
+
+    .image-upload input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .image-preview {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .preview-item {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: var(--black-soft);
+    }
+
+    .preview-item img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    .preview-remove {
+      position: absolute;
+      top: 4px; right: 4px;
+      background: var(--danger);
+      color: var(--white);
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .preview-caption {
+      position: absolute;
+      bottom: 4px; left: 4px; right: 4px;
+      background: rgba(0,0,0,0.7);
+      color: var(--white);
+      font-size: 0.7rem;
+      padding: 2px 4px;
+      border-radius: 4px;
+      pointer-events: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ============ Projects List ============ */
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 120px 120px 100px;
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem;
+      background: var(--black-soft);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+    }
+
+    .project-thumb {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .project-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.8rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .btn-sm-primary { background: var(--green); color: var(--black); }
+    .btn-sm-danger { background: var(--danger); color: var(--white); }
+
+    /* ============ Alerts ============ */
+    .alert {
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-left: 4px solid;
+    }
+
+    .alert-success {
+      background: rgba(0,168,107,0.1);
+      color: var(--green);
+      border-left-color: var(--green);
+    }
+
+    .alert-error {
+      background: rgba(255,77,77,0.1);
+      color: var(--danger);
+      border-left-color: var(--danger);
+    }
+
+    .alert-info {
+      background: rgba(0,168,107,0.08);
+      color: var(--text-dim);
+      border-left-color: var(--green);
+    }
+
+    /* ============ Export ============ */
+    .export-panel {
+      background: linear-gradient(135deg, var(--black-soft), var(--card));
+      border: 1px solid var(--green);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .export-panel h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      color: var(--white);
+    }
+
+    .export-panel p {
+      color: var(--text-dim);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ============ Preview ============ */
+    .preview-wrap {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.95);
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+    }
+
+    .preview-header {
+      padding: 1rem 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--black-soft);
+    }
+
+    .preview-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: var(--black);
+    }
+
+    /* ============ Responsive ============ */
+    @media (max-width: 900px) {
+      .app { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+      .main { padding: 1.5rem; overflow-y: auto; height: calc(100vh - auto); }
+      .project-row {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+      .project-actions { justify-content: flex-end; }
+      .row { grid-template-columns: 1fr; }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--black-soft); }
+    ::-webkit-scrollbar-thumb { background: var(--green); border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="mark"></div>
+        <div class="brand">J<span style="color:var(--green)">Z</span> Admin</div>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item"><button class="nav-link active" onclick="showSection('dashboard')" id="nav-dashboard"><span class="icon">🏠</span>Dashboard</button></li>
+        <li class="nav-item"><button class="nav-link" onclick="showSection('hero')" id="nav-hero"><span class="icon">🎯</span>Hero / Portada</button></li>
+        <li class="nav-item"><button class="nav-link" onclick="showSection('about')" id="nav-about"><span class="icon">👤</span>Sobre Mí</button></li>
+        <li class="nav-item"><button class="nav-link" onclick="showSection('services')" id="nav-services"><span class="icon">🛠️</span>Servicios</button></li>
+        <li class="nav-item"><button class="nav-link" onclick="showSection('portfolio')" id="nav-portfolio"><span class="icon">📸</span>Portfolio / Proyectos</button></li>
+        <li class="nav-item"><button class="nav-link" onclick="showSection('process')" id="nav-process"><span class="icon">🔄</span>Proceso</button></li>
+        <li class="nav-item"><button class="nav-link" onclick="showSection('cta')" id="nav-cta"><span class="icon">📢</span>CTA Final</button></li>
+        <li class="nav-item"><button class="nav-link" onclick="showSection('footer')" id="nav-footer"><span class="icon">🦶</span>Footer</button></li>
+        <li class="nav-item"><button class="nav-link" onclick="showSection('export')" id="nav-export"><span class="icon">💾</span>Exportar Sitio</button></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="alert('Sesión cerrada (demo)')">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <div class="topbar">
+        <h1 id="page-title">Panel de Administración</h1>
+        <div class="topbar-actions">
+          <button class="btn btn-outline" onclick="previewSite()">Vista previa</button>
+          <button class="btn btn-primary" onclick="exportSite()">Descargar index.html</button>
+        </div>
+      </div>
+
+      <!-- Alerts -->
+      <div id="alert-container"></div>
+
+      <!-- Dashboard -->
+      <section id="section-dashboard" class="panel">
+        <div class="section-kicker">Inicio</div>
+        <div class="panel-title"><span class="icon">🏠</span>Panel de Control</div>
+        <div class="row">
+          <div style="background:var(--black-soft);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius);padding:1.5rem;text-align:center;">
+            <div style="font-size:2rem;color:var(--green);font-weight:800;" id="stat-projects">0</div>
+            <div style="color:var(--muted);font-size:0.85rem;margin-top:0.25rem;">Proyectos en portfolio</div>
+          </div>
+          <div style="background:var(--black-soft);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius);padding:1.5rem;text-align:center;">
+            <div style="font-size:2rem;color:var(--green);font-weight:800;">9+</div>
+            <div style="color:var(--muted);font-size:0.85rem;margin-top:0.25rem;">Años de experiencia</div>
+          </div>
+          <div style="background:var(--black-soft);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius);padding:1.5rem;text-align:center;">
+            <div style="font-size:2rem;color:var(--green);font-weight:800;">3</div>
+            <div style="color:var(--muted);font-size:0.85rem;margin-top:0.25rem;">Servicios principales</div>
+          </div>
+        </div>
+        <div style="margin-top:2rem;">
+          <div class="section-kicker">Acciones rápidas</div>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="showSection('portfolio')">Agregar proyecto</button>
+            <button class="btn btn-outline" onclick="showSection('hero')">Editar portada</button>
+            <button class="btn btn-outline" onclick="showSection('about')">Editar sobre mí</button>
+          </div>
+        </div>
+        <div class="alert alert-info" style="margin-top:2rem;">
+          <span style="font-weight:700;">💡 Nota:</span> Este panel funciona en el navegador (localStorage). Los cambios se guardan localmente. Usa "Exportar Sitio" para descargar el archivo index.html actualizado y subirlo a tu hosting.
+        </div>
+      </section>
+
+      <!-- Hero -->
+      <section id="section-hero" class="panel" style="display:none;">
+        <div class="section-kicker">Hero / Portada</div>
+        <div class="panel-title"><span class="icon">🎯</span>Editar sección principal</div>
+        <div class="row">
+          <div class="form-group">
+            <label class="form-label">Título principal (h1)</label>
+            <input type="text" class="form-control" id="hero-title" value="MAKE IDEAS MOVE." placeholder="MAKE IDEAS MOVE.">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Acento del título (color verde)</label>
+            <input type="text" class="form-control" id="hero-accent" value="MOVE." placeholder="Ej: MOVE.">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subtítulo / descripción</label>
+            <textarea class="form-control" id="hero-subtitle" rows="3">A creative studio turning bold ideas into powerful digital experiences. 3D animation, motion graphics, and product visualization that captivate and convert.</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Botón principal (CTA)</label>
+            <input type="text" class="form-control" id="hero-btn-text" value="Get in Touch →" placeholder="Get in Touch →">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Botón secundario</label>
+            <input type="text" class="form-control" id="hero-btn-secondary" value="See Our Work" placeholder="See Our Work">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Imagen de fondo / visual del hero</label>
+          <div class="image-upload" onclick="document.getElementById('hero-img').click()">
+            <input type="file" id="hero-img" accept="image/*" onchange="handleImageUpload(this, 'hero-preview')">
+            <div style="color:var(--muted);font-size:0.9rem;">Haz clic para subir imagen</div>
+          </div>
+          <div class="image-preview" id="hero-preview"></div>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <button class="btn btn-success" onclick="saveSection('hero')">Guardar cambios Hero</button>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="section-about" class="panel" style="display:none;">
+        <div class="section-kicker">Sobre Mí / Carta de presentación</div>
+        <div class="panel-title"><span class="icon">👤</span>Editar presentación personal</div>
+        <div class="form-group">
+          <label class="form-label">Nombre</label>
+          <input type="text" class="form-control" id="about-name" value="Julio Zuñiga">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Título / Cargo</label>
+          <input type="text" class="form-control" id="about-role" value="Animador Digital">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Experiencia (años)</label>
+          <input type="text" class="form-control" id="about-years" value="9+">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Texto principal de presentación (carta)</label>
+          <textarea class="form-control" id="about-text" rows="6">Animador Digital con más de 9 años de experiencia dando vida a conceptos a través de la animación 2D y 3D, motion graphics y visualización de producto. Desde el concepto hasta la entrega final, creo contenido visual que comunica, cautiva y genera resultados reales.</textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Texto secundario (especialidades)</label>
+          <textarea class="form-control" id="about-text2" rows="4">Me especializo en animación 2D y 3D, motion graphics para comerciales y contenido corporativo, visualización 3D de producto para e-commerce y catálogos, y producción 3D integral.</textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Foto de perfil / visual</label>
+          <div class="image-upload" onclick="document.getElementById('about-img').click()">
+            <input type="file" id="about-img" accept="image/*" onchange="handleImageUpload(this, 'about-preview')">
+            <div style="color:var(--muted);font-size:0.9rem;">Haz clic para subir imagen</div>
+          </div>
+          <div class="image-preview" id="about-preview"></div>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <button class="btn btn-success" onclick="saveSection('about')">Guardar cambios About</button>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section id="section-services" class="panel" style="display:none;">
+        <div class="section-kicker">Servicios</div>
+        <div class="panel-title"><span class="icon">🛠️</span>Editar tarjetas de servicios</div>
+        <div id="services-container"></div>
+        <div style="margin-top:1.5rem;">
+          <button class="btn btn-success" onclick="saveSection('services')">Guardar cambios Servicios</button>
+        </div>
+      </section>
+
+      <!-- Portfolio -->
+      <section id="section-portfolio" class="panel" style="display:none;">
+        <div class="section-kicker">Portfolio / Proyectos</div>
+        <div class="panel-title"><span class="icon">📸</span>Gestionar proyectos destacados</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+          <button class="btn btn-primary" onclick="addProject()">+ Agregar proyecto</button>
+        </div>
+        <div class="projects-list" id="projects-list"></div>
+      </section>
+
+      <!-- Process -->
+      <section id="section-process" class="panel" style="display:none;">
+        <div class="section-kicker">Proceso</div>
+        <div class="panel-title"><span class="icon">🔄</span>Editar pasos del proceso</div>
+        <div id="process-container"></div>
+        <div style="margin-top:1.5rem;">
+          <button class="btn btn-success" onclick="saveSection('process')">Guardar cambios Proceso</button>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section id="section-cta" class="panel" style="display:none;">
+        <div class="section-kicker">CTA Final</div>
+        <div class="panel-title"><span class="icon">📢</span>Llamado a la acción final</div>
+        <div class="row">
+          <div class="form-group">
+            <label class="form-label">Título</label>
+            <input type="text" class="form-control" id="cta-title" value="Let's Create Something Extraordinary Together.">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Texto de apoyo</label>
+            <input type="text" class="form-control" id="cta-subtitle" value="Have a project in mind? Let's turn your ideas into powerful digital experiences.">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Texto del botón</label>
+            <input type="text" class="form-control" id="cta-btn" value="Get in Touch →">
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <button class="btn btn-success" onclick="saveSection('cta')">Guardar cambios CTA</button>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <section id="section-footer" class="panel" style="display:none;">
+        <div class="section-kicker">Footer</div>
+        <div class="panel-title"><span class="icon">🦶</span>Editar pie de página</div>
+        <div class="row">
+          <div class="form-group">
+            <label class="form-label">Texto de marca (descripción)</label>
+            <textarea class="form-control" id="footer-desc" rows="3">Animador digital con 9+ años de experiencia en animación 2D y 3D, motion graphics y visualización de producto.</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Copyright</label>
+            <input type="text" class="form-control" id="footer-copyright" value="© 2026 Julio Zuñiga. All rights reserved.">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Eslogan final</label>
+            <input type="text" class="form-control" id="footer-slogan" value="Dream • Design • Animate">
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <button class="btn btn-success" onclick="saveSection('footer')">Guardar cambios Footer</button>
+        </div>
+      </section>
+
+      <!-- Export -->
+      <section id="section-export" class="panel" style="display:none;">
+        <div class="section-kicker">Exportar sitio</div>
+        <div class="export-panel">
+          <h3>Descargar index.html actualizado</h3>
+          <p>Genera el archivo completo con todos tus cambios listo para subir a tu hosting.</p>
+          <button class="btn btn-success" onclick="exportSite()">⬇ Descargar index.html</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Preview Modal -->
+  <div class="preview-wrap" id="preview-wrap">
+    <div class="preview-header">
+      <div style="font-weight:700;color:var(--white);">Vista previa del portafolio</div>
+      <button class="btn btn-danger" onclick="closePreview()">Cerrar</button>
+    </div>
+    <iframe class="preview-frame" id="preview-frame" src="about:blank"></iframe>
+  </div>
+
+  <script>
+    /* ============ Estado inicial (contenido por defecto ============ */
+    const defaultState = {
+      hero: {
+        title: 'MAKE IDEAS MOVE.',
+        accent: 'MOVE.',
+        subtitle: 'A creative studio turning bold ideas into powerful digital experiences. 3D animation, motion graphics, and product visualization that captivate and convert.',
+        btnText: 'Get in Touch →',
+        btnSecondary: 'See Our Work',
+        img: ''
+      },
+      about: {
+        name: 'Julio Zuñiga',
+        role: 'Animador Digital',
+        years: '9+',
+        text: 'Animador Digital con más de 9 años de experiencia dando vida a conceptos a través de la animación 2D y 3D, motion graphics y visualización de producto. Desde el concepto hasta la entrega final, creo contenido visual que comunica, cautiva y genera resultados reales.',
+        text2: 'Me especializo en animación 2D y 3D, motion graphics para comerciales y contenido corporativo, visualización 3D de producto para e-commerce y catálogos, y producción 3D integral.',
+        img: ''
+      },
+      services: [
+        { icon: '⬢', title: '3D Animation & Motion Graphics', desc: 'Piezas animadas 2D y 3D que explican, venden y emocionan. Ideales para redes sociales, comerciales, intros y contenido corporativo de alto impacto.' },
+        { icon: '📦', title: 'Product Visualization', desc: 'Renders 3D realistas de productos listos para e-commerce, catálogos y presentaciones. Iluminación profesional y materiales fieles a la realidad.' },
+        { icon: '🎬', title: 'General 3D Production', desc: 'Acompaño tu proyecto de principio a fin: modelado, texturado, iluminación, animación y render final. Producción 3D integral bajo un mismo techo.' },
+        { icon: '🎨', title: 'Branding & Visual Identity', desc: 'Identidades visuales en movimiento. Logos animados, piezas de marca y campañas creativas que posicionan tu empresa en la mente de tu audiencia.' }
+      ],
+      portfolio: [
+        { tag: 'Branding', title: 'Visual Identity Campaign', img: '' },
+        { tag: 'Motion Graphics', title: 'Digital Experience Web', img: '' },
+        { tag: '3D Product', title: 'Creative Campaign Ads', img: '' }
+      ],
+      process: [
+        { num: '01', title: 'Discover', desc: 'Entendemos tu visión, objetivos y audiencia. Definimos el concepto y el estilo visual que mejor representa tu marca.' },
+        { num: '02', title: 'Create', desc: 'Modelamos, animamos y renderizamos con precisión. Cada detalle se cuida para que el resultado final supere tus expectativas.' },
+        { num: '03', title: 'Deliver', desc: 'Entregas profesionales en los plazos acordados, listas para publicar en cualquier plataforma. Tu éxito es nuestra prioridad.' }
+      ],
+      cta: {
+        title: "Let's Create Something Extraordinary Together.",
+        subtitle: 'Have a project in mind? Let\'s turn your ideas into powerful digital experiences.',
+        btn: 'Get in Touch →'
+      },
+      footer: {
+        desc: 'Animador digital con 9+ años de experiencia en animación 2D y 3D, motion graphics y visualización de producto.',
+        copyright: '© 2026 Julio Zuñiga. All rights reserved.',
+        slogan: 'Dream • Design • Animate'
+      }
+    };
+
+    /* ============ Carga de estado ============ */
+    let state = JSON.parse(localStorage.getItem('jz_admin_state')) || JSON.parse(JSON.stringify(defaultState));
+
+    /* ============ Navegación ============ */
+    function showSection(id) {
+      document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+      document.getElementById('nav-' + id).classList.add('active');
+
+      document.querySelectorAll('main section').forEach(sec => {
+        sec.style.display = 'none';
+      });
+      document.getElementById('section-' + id).style.display = 'block';
+
+      const titles = {
+        dashboard: 'Panel de Control',
+        hero: 'Hero / Portada',
+        about: 'Sobre Mí',
+        services: 'Servicios',
+        portfolio: 'Portfolio',
+        process: 'Proceso',
+        cta: 'CTA Final',
+        footer: 'Footer',
+        export: 'Exportar Sitio'
+      };
+      document.getElementById('page-title').textContent = titles[id] || 'Panel de Administración';
+
+      if (id === 'portfolio') renderProjects();
+      if (id === 'services') renderServices();
+      if (id === 'process') renderProcess();
+    }
+
+    /* ============ Utilidades ============ */
+    function showAlert(msg, type = 'success') {
+      const container = document.getElementById('alert-container');
+      const div = document.createElement('div');
+      div.className = `alert alert-${type}`;
+      div.textContent = msg;
+      container.appendChild(div);
+      setTimeout(() => div.remove(), 4000);
+    }
+
+    function handleImageUpload(input, previewId) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const preview = document.getElementById(previewId);
+        preview.innerHTML = '';
+        const item = document.createElement('div');
+        item.className = 'preview-item';
+        const img = document.createElement('img');
+        img.src = e.target.result;
+        const remove = document.createElement('div');
+        remove.className = 'preview-remove';
+        remove.textContent = '×';
+        remove.onclick = () => {
+          preview.innerHTML = '';
+          input.value = '';
+        };
+        const cap = document.createElement('div');
+        cap.className = 'preview-caption';
+        cap.textContent = file.name;
+        item.appendChild(img);
+        item.appendChild(remove);
+        item.appendChild(cap);
+        preview.appendChild(item);
+        // Guardar base64 en un campo temporal según el previewId
+        window.__tempImg = window.__tempImg || {};
+        window.__tempImg[previewId] = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* ============ Renderizadores dinámicos ============ */
+    function renderServices() {
+      const container = document.getElementById('services-container');
+      container.innerHTML = '';
+      state.services.forEach((svc, i) => {
+        const div = document.createElement('div');
+        div.className = 'row';
+        div.innerHTML = `
+          <div class="form-group" style="grid-column: span 1;">
+            <label class="form-label">Icono servicio ${i+1}</label>
+            <input type="text" class="form-control" value="${esc(svc.icon)}" onchange="state.services[${i}].icon=this.value">
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label class="form-label">Título servicio ${i+1}</label>
+            <input type="text" class="form-control" value="${esc(svc.title)}" onchange="state.services[${i}].title=this.value">
+          </div>
+          <div class="form-group" style="grid-column: span 3;">
+            <label class="form-label">Descripción servicio ${i+1}</label>
+            <textarea class="form-control" rows="2" onchange="state.services[${i}].desc=this.value">${esc(svc.desc)}</textarea>
+          </div>
+          <div style="grid-column: span 1; display:flex;align-items:flex-end;">
+            <button class="btn btn-sm btn-sm-danger" onclick="removeService(${i})">Eliminar</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+      // Botón agregar servicio
+      const add = document.createElement('div');
+      add.className = 'row';
+      add.innerHTML = `<div style="grid-column: span 6;"><button class="btn btn-outline" onclick="addService()">+ Agregar servicio</button></div>`;
+      container.appendChild(add);
+    }
+
+    function addService() {
+      state.services.push({ icon: '⬢', title: 'Nuevo servicio', desc: 'Descripción del nuevo servicio.' });
+      renderServices();
+    }
+
+    function removeService(i) {
+      state.services.splice(i, 1);
+      renderServices();
+    }
+
+    function renderProcess() {
+      const container = document.getElementById('process-container');
+      container.innerHTML = '';
+      state.process.forEach((step, i) => {
+        const div = document.createElement('div');
+        div.className = 'row';
+        div.innerHTML = `
+          <div class="form-group" style="grid-column: span 1;">
+            <label class="form-label">Número paso ${i+1}</label>
+            <input type="text" class="form-control" value="${esc(step.num)}" onchange="state.process[${i}].num=this.value">
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label class="form-label">Título paso ${i+1}</label>
+            <input type="text" class="form-control" value="${esc(step.title)}" onchange="state.process[${i}].title=this.value">
+          </div>
+          <div class="form-group" style="grid-column: span 3;">
+            <label class="form-label">Descripción paso ${i+1}</label>
+            <textarea class="form-control" rows="2" onchange="state.process[${i}].desc=this.value">${esc(step.desc)}</textarea>
+          </div>
+          <div style="grid-column: span 1; display:flex;align-items:flex-end;">
+            <button class="btn btn-sm btn-sm-danger" onclick="removeStep(${i})">Eliminar</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+      const add = document.createElement('div');
+      add.className = 'row';
+      add.innerHTML = `<div style="grid-column: span 6;"><button class="btn btn-outline" onclick="addStep()">+ Agregar paso</button></div>`;
+      container.appendChild(add);
+    }
+
+    function addStep() {
+      state.process.push({ num: String(state.process.length + 1).padStart(2,'0'), title: 'Nuevo paso', desc: 'Descripción del paso.' });
+      renderProcess();
+    }
+
+    function removeStep(i) {
+      state.process.splice(i, 1);
+      renderProcess();
+    }
+
+    function renderProjects() {
+      const container = document.getElementById('projects-list');
+      container.innerHTML = '';
+      state.portfolio.forEach((proj, i) => {
+        const div = document.createElement('div');
+        div.className = 'project-row';
+        div.innerHTML = `
+          <img class="project-thumb" src="${proj.img || 'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%23161616%22/><text x=%2250%22 y=%2250%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%238A8A8A%22 font-size=%2214%22>Imagen</text></svg>'}" alt="thumb">
+          <div>
+            <div class="form-label" style="margin-bottom:0.25rem;color:var(--text-dim);font-size:0.8rem;">Categoría</div>
+            <input type="text" class="form-control" style="padding:0.4rem;font-size:0.85rem;" value="${esc(proj.tag)}" onchange="state.portfolio[${i}].tag=this.value">
+          </div>
+          <div>
+            <div class="form-label" style="margin-bottom:0.25rem;color:var(--text-dim);font-size:0.8rem;">Título</div>
+            <input type="text" class="form-control" style="padding:0.4rem;font-size:0.85rem;" value="${esc(proj.title)}" onchange="state.portfolio[${i}].title=this.value">
+          </div>
+          <div>
+            <div class="form-label" style="margin-bottom:0.25rem;color:var(--text-dim);font-size:0.8rem;">Imagen</div>
+            <input type="file" accept="image/*" onchange="handleProjectImg(this, ${i})" style="padding:0.4rem;font-size:0.85rem;">
+          </div>
+          <div class="project-actions">
+            <button class="btn btn-sm btn-sm-danger" onclick="removeProject(${i})">Eliminar</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function addProject() {
+      state.portfolio.push({ tag: 'Nuevo', title: 'Nuevo proyecto', img: '' });
+      renderProjects();
+    }
+
+    function removeProject(i) {
+      state.portfolio.splice(i, 1);
+      renderProjects();
+    }
+
+    function handleProjectImg(input, index) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        state.portfolio[index].img = e.target.result;
+        renderProjects();
+        showAlert('Imagen del proyecto actualizada');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* ============ Guardar secciones simples ============ */
+    function saveSection(section) {
+      if (section === 'hero') {
+        state.hero.title = document.getElementById('hero-title').value;
+        state.hero.accent = document.getElementById('hero-accent').value;
+        state.hero.subtitle = document.getElementById('hero-subtitle').value;
+        state.hero.btnText = document.getElementById('hero-btn-text').value;
+        state.hero.btnSecondary = document.getElementById('hero-btn-secondary').value;
+        if (window.__tempImg && window.__tempImg['hero-preview']) state.hero.img = window.__tempImg['hero-preview'];
+      } else if (section === 'about') {
+        state.about.name = document.getElementById('about-name').value;
+        state.about.role = document.getElementById('about-role').value;
+        state.about.years = document.getElementById('about-years').value;
+        state.about.text = document.getElementById('about-text').value;
+        state.about.text2 = document.getElementById('about-text2').value;
+        if (window.__tempImg && window.__tempImg['about-preview']) state.about.img = window.__tempImg['about-preview'];
+      } else if (section === 'cta') {
+        state.cta.title = document.getElementById('cta-title').value;
+        state.cta.subtitle = document.getElementById('cta-subtitle').value;
+        state.cta.btn = document.getElementById('cta-btn').value;
+      } else if (section === 'footer') {
+        state.footer.desc = document.getElementById('footer-desc').value;
+        state.footer.copyright = document.getElementById('footer-copyright').value;
+        state.footer.slogan = document.getElementById('footer-slogan').value;
+      }
+      localStorage.setItem('jz_admin_state', JSON.stringify(state));
+      showAlert('Cambios guardados correctamente');
+    }
+
+    /* ============ Cargar valores en formularios al mostrar sección ============ */
+    const origShow = showSection;
+    showSection = function(id) {
+      origShow(id);
+      if (id === 'hero') {
+        document.getElementById('hero-title').value = state.hero.title;
+        document.getElementById('hero-accent').value = state.hero.accent;
+        document.getElementById('hero-subtitle').value = state.hero.subtitle;
+        document.getElementById('hero-btn-text').value = state.hero.btnText;
+        document.getElementById('hero-btn-secondary').value = state.hero.btnSecondary;
+        renderImagePreview('hero-preview', state.hero.img);
+      }
+      if (id === 'about') {
+        document.getElementById('about-name').value = state.about.name;
+        document.getElementById('about-role').value = state.about.role;
+        document.getElementById('about-years').value = state.about.years;
+        document.getElementById('about-text').value = state.about.text;
+        document.getElementById('about-text2').value = state.about.text2;
+        renderImagePreview('about-preview', state.about.img);
+      }
+      if (id === 'cta') {
+        document.getElementById('cta-title').value = state.cta.title;
+        document.getElementById('cta-subtitle').value = state.cta.subtitle;
+        document.getElementById('cta-btn').value = state.cta.btn;
+      }
+      if (id === 'footer') {
+        document.getElementById('footer-desc').value = state.footer.desc;
+        document.getElementById('footer-copyright').value = state.footer.copyright;
+        document.getElementById('footer-slogan').value = state.footer.slogan;
+      }
+      if (id === 'dashboard') {
+        document.getElementById('stat-projects').textContent = state.portfolio.length;
+      }
+    };
+
+    function renderImagePreview(elId, imgData) {
+      const preview = document.getElementById(elId);
+      preview.innerHTML = '';
+      if (imgData) {
+        const item = document.createElement('div');
+        item.className = 'preview-item';
+        const img = document.createElement('img');
+        img.src = imgData;
+        item.appendChild(img);
+        preview.appendChild(item);
+      }
+    }
+
+    /* ============ Generar HTML del sitio ============ */
+    function generateSiteHTML() {
+      const s = state;
+      return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(s.about.name)} | Animador Digital 3D & Motion Graphics</title>
+  <meta name="description" content="Animador digital con ${esc(s.about.years)} años de experiencia. Animación 2D y 3D, motion graphics y visualización de producto." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #00A86B;
+      --green-hover: #008F5A;
+      --green-dark: #006B44;
+      --black: #0A0A0A;
+      --black-soft: #121212;
+      --card: #161616;
+      --white: #FFFFFF;
+      --off-white: #F5F5F5;
+      --gray: #E5E5E5;
+      --muted: #8A8A8A;
+      --text: #FFFFFF;
+      --text-dim: #B3B3B3;
+      --radius: 12px;
+      --shadow: 0 20px 40px -10px rgba(0,0,0,0.6);
+      --transition: 0.35s ease;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .section { padding: 100px 0; }
+    .section-header { text-align: center; max-width: 700px; margin: 0 auto 4rem; }
+    .section-header .kicker { display: inline-block; color: var(--green); font-size: 0.85rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1rem; }
+    .section-header h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.1; margin-bottom: 1rem; }
+    .section-header p { color: var(--text-dim); font-size: 1.1rem; }
+    .navbar {
+      position: fixed; top: 0; left: 0; width: 100%; padding: 1.25rem 5%;
+      display: flex; justify-content: space-between; align-items: center; z-index: 1000;
+      background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.06); transition: var(--transition);
+    }
+    .logo { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--white); letter-spacing: -0.5px; display: flex; align-items: center; gap: 0.5rem; }
+    .logo .mark { width: 26px; height: 26px; background: var(--green); border-radius: 6px; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+    .nav-links a { color: var(--text-dim); font-size: 0.95rem; font-weight: 500; transition: color var(--transition); }
+    .nav-links a:hover { color: var(--green); }
+    .btn-cta { background: var(--green); color: var(--black); padding: 0.7rem 1.5rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem; transition: var(--transition); }
+    .btn-cta:hover { background: var(--green-hover); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0, 168, 107, 0.35); }
+    .mobile-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.6rem; cursor: pointer; }
+    .hero {
+      position: relative; height: 100vh; min-height: 700px; display: flex; align-items: center; justify-content: center;
+      text-align: center; overflow: hidden; background: radial-gradient(circle at 50% 30%, #141414 0%, var(--black) 70%);
+    }
+    .hero::before { content: ''; position: absolute; inset: -20%; background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><circle cx="200" cy="200" r="180" fill="none" stroke="rgba(0,168,107,0.08)" stroke-width="2"/></svg>') repeat; z-index: 0; pointer-events: none; }
+    .hero-content { position: relative; z-index: 5; padding: 0 1.5rem; max-width: 900px; }
+    .hero .badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(0, 168, 107, 0.12); color: var(--green); border: 1px solid rgba(0, 168, 107, 0.25); padding: 0.5rem 1rem; border-radius: 50px; font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1.5rem; backdrop-filter: blur(4px); }
+    .hero h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(2.8rem, 6vw, 4.8rem); font-weight: 800; line-height: 1.05; margin-bottom: 1.25rem; letter-spacing: -1.5px; }
+    .hero h1 .accent { color: var(--green); }
+    .hero p { font-size: clamp(1.05rem, 1.5vw, 1.3rem); color: var(--text-dim); max-width: 620px; margin: 0 auto 2.25rem; line-height: 1.7; }
+    .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: 1rem 2rem; border-radius: 10px; font-weight: 700; font-size: 0.95rem; transition: var(--transition); cursor: pointer; border: none; }
+    .btn-primary { background: var(--green); color: var(--black); }
+    .btn-primary:hover { background: var(--green-hover); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 168, 107, 0.4); }
+    .btn-outline { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.2); }
+    .btn-outline:hover { background: var(--white); color: var(--black); }
+    .about { position: relative; background: var(--black-soft); }
+    .about::after { content: ''; position: absolute; top: 0; right: 0; width: 600px; height: 600px; background: radial-gradient(circle at top right, rgba(0,168,107,0.08), transparent 50%); pointer-events: none; }
+    .about-grid { display: grid; grid-template-columns: 1fr 480px; gap: 4rem; align-items: center; }
+    .about-text h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(2rem, 3vw, 2.75rem); font-weight: 800; line-height: 1.15; margin-bottom: 1.5rem; }
+    .about-text h2 .accent { color: var(--green); }
+    .about-text .lead { font-size: 1.15rem; color: var(--text-dim); margin-bottom: 2rem; line-height: 1.8; }
+    .about-text .lead b { color: var(--white); }
+    .stats { display: flex; gap: 2.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08); }
+    .stat-item .number { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.75rem; font-weight: 800; color: var(--green); }
+    .stat-item .label { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 0.25rem; }
+    .about-visual { position: relative; height: 420px; border-radius: var(--radius); overflow: hidden; background: var(--card); box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; }
+    .about-visual .placeholder { width: 100%; height: 100%; background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.95rem; }
+    .about-visual .badge-abs { position: absolute; bottom: 1.5rem; left: 1.5rem; background: var(--black); color: var(--green); padding: 0.75rem 1rem; border-radius: 10px; font-weight: 800; font-size: 0.85rem; border: 1px solid rgba(0,168,107,0.3); box-shadow: var(--shadow); }
+    .services { background: var(--black); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.75rem; }
+    .service-card { background: var(--black-soft); border: 1px solid rgba(255,255,255,0.06); border-radius: var(--radius); padding: 2.5rem 2rem; transition: var(--transition); position: relative; overflow: hidden; }
+    .service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--green), transparent); transform: scaleX(0); transition: var(--transition); transform-origin: left; }
+    .service-card:hover { transform: translateY(-6px); border-color: rgba(0,168,107,0.25); box-shadow: var(--shadow); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card .icon { width: 48px; height: 48px; background: rgba(0,168,107,0.1); color: var(--green); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem; }
+    .service-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .service-card p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.7; }
+    .portfolio { background: var(--black-soft); }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .project-card { position: relative; border-radius: var(--radius); overflow: hidden; height: 300px; background: var(--card); border: 1px solid rgba(255,255,255,0.06); transition: var(--transition); }
+    .project-card:hover { transform: translateY(-4px); border-color: rgba(0,168,107,0.3); }
+    .project-card .thumb { width: 100%; height: 100%; background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%); display: flex; align-items: center; justify-content: center; position: relative; }
+    .project-card .thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); opacity: 0; transition: var(--transition); }
+    .project-card:hover .thumb::after { opacity: 1; }
+    .project-card .thumb svg { width: 40px; height: 40px; color: var(--green); opacity: 0; transform: translateY(10px); transition: var(--transition); }
+    .project-card:hover .thumb svg { opacity: 1; transform: translateY(0); }
+    .project-card .info { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.25rem; background: linear-gradient(to top, rgba(10,10,10,0.9), transparent); transform: translateY(100%); transition: var(--transition); }
+    .project-card:hover .info { transform: translateY(0); }
+    .project-card .tag { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--green); margin-bottom: 0.35rem; }
+    .project-card h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; font-weight: 700; color: var(--white); }
+    .portfolio-controls { display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+    .filter-btn { background: transparent; color: var(--text-dim); border: 1px solid rgba(255,255,255,0.1); padding: 0.5rem 1.2rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: var(--transition); }
+    .filter-btn.active, .filter-btn:hover { border-color: var(--green); color: var(--green); background: rgba(0,168,107,0.1); }
+    .process { background: var(--black); }
+    .process-steps { display: flex; gap: 1.5rem; margin-top: 3rem; flex-wrap: wrap; }
+    .step { flex: 1 1 250px; background: var(--black-soft); border: 1px solid rgba(255,255,255,0.06); border-radius: var(--radius); padding: 2.5rem 2rem; position: relative; transition: var(--transition); }
+    .step:hover { border-color: rgba(0,168,107,0.25); transform: translateY(-4px); }
+    .step-number { position: absolute; top: -12px; left: 20px; background: var(--green); color: var(--black); font-weight: 900; font-size: 0.85rem; padding: 0.15rem 0.85rem; border-radius: 30px; box-shadow: 0 4px 12px rgba(0,168,107,0.35); }
+    .step h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.2rem; font-weight: 700; margin: 1rem 0 0.75rem; }
+    .step p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.7; }
+    .cta-final { background: linear-gradient(135deg, var(--black) 0%, var(--black-soft) 100%); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); padding: 4rem 3rem; text-align: center; margin-top: 2rem; position: relative; overflow: hidden; }
+    .cta-final::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at center, rgba(0,168,107,0.06), transparent 70%); pointer-events: none; }
+    .cta-final h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 800; margin-bottom: 1rem; position: relative; z-index: 2; }
+    .cta-final p { color: var(--text-dim); font-size: 1.05rem; margin-bottom: 2rem; position: relative; z-index: 2; line-height: 1.7; }
+    footer { background: var(--black); border-top: 1px solid rgba(255,255,255,0.06); padding: 4rem 0 2rem; color: var(--muted); font-size: 0.9rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-brand .logo { font-size: 1.3rem; }
+    .footer-brand p { color: var(--muted); font-size: 0.95rem; margin-top: 1rem; max-width: 300px; line-height: 1.7; }
+    .footer-col h5 { color: var(--white); font-size: 1rem; font-weight: 700; margin-bottom: 1.25rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.75rem; }
+    .footer-col a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: var(--transition); }
+    .footer-col a:hover { color: var(--green); }
+    .socials { display: flex; gap: 1rem; margin-top: 1rem; }
+    .socials a { width: 36px; height: 36px; background: var(--black-soft); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.1rem; transition: var(--transition); }
+    .socials a:hover { background: var(--green); color: var(--black); border-color: var(--green); transform: translateY(-2px); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .back-to-top { position: fixed; right: 2rem; bottom: 2rem; width: 48px; height: 48px; background: var(--green); color: var(--black); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; visibility: 0; transition: var(--transition); z-index: 999; box-shadow: 0 8px 20px rgba(0,168,107,0.35); }
+    .back-to-top.show { opacity: 1; visibility: visible; }
+    .back-to-top:hover { background: var(--green-hover); transform: translateY(-2px); }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .mobile-toggle { display: block; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-visual { height: 320px; }
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-steps { gap: 1rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .hero-actions { flex-direction: column; align-items: center; }
+      .hero-actions .btn { width: 100%; max-width: 300px; justify-content: center; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .section { padding: 70px 0; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="#" class="logo"><div class="mark"></div>J<span style="color:var(--green)">Z</span></a>
+    <ul class="nav-links">
+      <li><a href="#inicio">Home</a></li>
+      <li><a href="#sobre">About</a></li>
+      <li><a href="#servicios">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#proceso">Process</a></li>
+      <li><a href="#contacto">Contact</a></li>
+    </ul>
+    <a href="#contacto" class="btn-cta">Get in Touch</a>
+    <button class="mobile-toggle" id="mobileToggle">☰</button>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <div class="hero-content">
+      <div class="badge">Creative Studio • 3D Animation</div>
+      <h1>${esc(s.hero.title).replace(esc(s.hero.accent), '<span class="accent">' + esc(s.hero.accent) + '</span>')}</h1>
+      <p>${esc(s.hero.subtitle)}</p>
+      <div class="hero-actions">
+        <a href="#servicios" class="btn btn-outline">${esc(s.hero.btnSecondary)}</a>
+        <a href="#contacto" class="btn btn-primary">${esc(s.hero.btnText)}</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="about section" id="sobre">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>About <span class="accent">${esc(s.about.name)}</span></h2>
+          <p class="lead"><b>${esc(s.about.name)} — Animador Digital con más de <b>${esc(s.about.years)}</b> años de experiencia</b> dando vida a conceptos a través de la animación 2D y 3D, motion graphics y visualización de producto. Desde el concepto hasta la entrega final, creo contenido visual que comunica, cautiva y genera resultados reales.</p>
+          <p class="lead">${esc(s.about.text2)}</p>
+          <div class="stats">
+            <div class="stat-item"><div class="number">${esc(s.about.years)}</div><div class="label">Years Experience</div></div>
+            <div class="stat-item"><div class="number">2D / 3D</div><div class="label">Animation</div></div>
+            <div class="stat-item"><div class="number">100%</div><div class="label">Custom Work</div></div>
+          </div>
+        </div>
+        <div class="about-visual">
+          ${s.about.img ? `<img src="${s.about.img}" style="width:100%;height:100%;object-fit:cover;" alt="${esc(s.about.name)}">` : '<div class="placeholder">[Foto de referencia / Reel]</div>'}
+          <div class="badge-abs">Digital Animator • ${esc(s.about.name)}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services section" id="servicios">
+    <div class="container">
+      <div class="section-header">
+        <div class="kicker">Our Services</div>
+        <h2>From concept to creation — <span class="accent">we do it all.</span></h2>
+        <p>Servicios de animación y visualización 3D diseñados para destacar tu marca en un mercado competitivo.</p>
+      </div>
+      <div class="services-grid">
+        ${s.services.map(svc => `
+          <div class="service-card">
+            <div class="icon">${esc(svc.icon)}</div>
+            <h3>${esc(svc.title)}</h3>
+            <p>${esc(svc.desc)}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="portfolio section" id="portfolio">
+    <div class="container">
+      <div class="section-header">
+        <div class="kicker">Selected Projects</div>
+        <h2>Ideas We've <span class="accent">Brought to Life.</span></h2>
+        <p>Una selección de trabajos recientes en animación 3D, motion graphics y visualización de producto.</p>
+      </div>
+      <div class="portfolio-controls">
+        <button class="filter-btn active">All</button>
+        ${[...new Set(s.portfolio.map(p => p.tag))].map(tag => `<button class="filter-btn">${esc(tag)}</button>`).join('')}
+      </div>
+      <div class="portfolio-grid">
+        ${s.portfolio.map(proj => `
+          <div class="project-card">
+            <div class="thumb">
+              ${proj.img ? `<img src="${proj.img}" style="width:100%;height:100%;object-fit:cover;" alt="${esc(proj.title)}">` : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><path d="M3 9l18-18"/></svg>`}
+            </div>
+            <div class="info">
+              <div class="tag">${esc(proj.tag)}</div>
+              <h4>${esc(proj.title)}</h4>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="process section" id="proceso">
+    <div class="container">
+      <div class="section-header">
+        <div class="kicker">Our Process</div>
+        <h2>A Simple Process. <span class="accent">A Big Impact.</span></h2>
+        <p>Tres pasos para llevar tu idea del concepto a la realidad, sin complicaciones.</p>
+      </div>
+      <div class="process-steps">
+        ${s.process.map((step, i) => `
+          <div class="step">
+            <div class="step-number">${esc(step.num)}</div>
+            <h4>${esc(step.title)}</h4>
+            <p>${esc(step.desc)}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-final">
+    <h2>Let's Create Something <span class="accent">Extraordinary</span> Together.</h2>
+    <p>${esc(s.cta.subtitle)}</p>
+    <a href="#contacto" class="btn btn-primary">${esc(s.cta.btn)}</a>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo"><div class="mark"></div>J<span style="color:var(--green)">Z</span></a>
+          <p>${esc(s.footer.desc)}</p>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#servicios">3D Animation</a></li>
+            <li><a href="#servicios">Motion Graphics</a></li>
+            <li><a href="#servicios">Product Visualization</a></li>
+            <li><a href="#servicios">General 3D Production</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <ul>
+            <li><a href="#contacto">Contact</a></li>
+            <li><a href="#sobre">About</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+          </ul>
+          <div class="socials">
+            <a href="#" aria-label="Instagram">⌘</a>
+            <a href="#" aria-label="Behance">⌘</a>
+            <a href="#" aria-label="LinkedIn">⌘</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>${esc(s.footer.copyright)}</p>
+        <p>${esc(s.footer.slogan)}</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+  <script>
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) { navbar.style.padding = '0.8rem 5%'; navbar.style.background = 'rgba(10, 10, 10, 0.95)'; }
+      else { navbar.style.padding = '1.25rem 5%'; navbar.style.background = 'rgba(10, 10, 10, 0.85)'; }
+    });
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) backToTop.classList.add('show'); else backToTop.classList.remove('show');
+    });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    const toggle = document.getElementById('mobileToggle');
+    const navLinks = document.querySelector('.nav-links');
+    let menuOpen = false;
+    toggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      navLinks.style.display = menuOpen ? 'flex' : 'none';
+      navLinks.style.position = 'absolute';
+      navLinks.style.top = '100%';
+      navLinks.style.left = '0';
+      navLinks.style.right = '0';
+      navLinks.style.background = 'rgba(10,10,10,0.98)';
+      navLinks.style.flexDirection = 'column';
+      navLinks.style.padding = '2rem 5%';
+      navLinks.style.gap = '1.5rem';
+      navLinks.style.borderTop = '1px solid rgba(255,255,255,0.06)';
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (menuOpen) { menuOpen = false; navLinks.style.display = 'none'; }
+      });
+    });
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.textContent.trim();
+        cards.forEach(card => {
+          const tag = card.querySelector('.tag').textContent.trim();
+          if (filter === 'All' || tag === filter) card.style.display = 'block';
+          else card.style.display = 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>`;
+    }
+
+    /* ============ Export ============ */
+    function exportSite() {
+      localStorage.setItem('jz_admin_state', JSON.stringify(state));
+      const html = generateSiteHTML();
+      const blob = new Blob([html], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showAlert('index.html descargado. Sube este archivo a tu hosting.', 'success');
+    }
+
+    /* ============ Preview ============ */
+    function previewSite() {
+      localStorage.setItem('jz_admin_state', JSON.stringify(state));
+      const html = generateSiteHTML();
+      const frame = document.getElementById('preview-frame');
+      const wrap = document.getElementById('preview-wrap');
+      const doc = frame.contentDocument || frame.contentWindow.document;
+      doc.open();
+      doc.write(html);
+      doc.close();
+      wrap.style.display = 'flex';
+    }
+
+    function closePreview() {
+      document.getElementById('preview-wrap').style.display = 'none';
+    }
+
+    /* ============ Helpers ============ */
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Inicializar
+    showSection('dashboard');
+  </script>
+</body>
+</html>
