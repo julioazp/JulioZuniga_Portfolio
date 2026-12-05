@@ -9,6 +9,62 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
+    /* Login del admin */
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.88);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+}
+.login-box {
+  background: var(--black-soft);
+  border: 1px solid var(--green);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  color: var(--white);
+}
+.login-box h2 {
+  margin-bottom: 1.5rem;
+  color: var(--green);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.login-box input {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: var(--black);
+  color: var(--white);
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+.login-box button {
+  background: var(--green);
+  color: var(--black);
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+}
+.login-box button:hover {
+  background: var(--green-hover);
+}
+.login-box .error {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-top: 0.75rem;
+  display: none;
+}
     /* ============ Tokens (estilo Nvidia: verde, negro, blanco) ============ */
     :root {
       --green: #00A86B;
@@ -513,7 +569,18 @@
   </style>
 </head>
 <body>
-
+<!-- Pantalla de login del admin -->
+<div id="admin-login" class="login-overlay">
+  <div class="login-box">
+    <h2>Acceso restringido</h2>
+    <p style="color:var(--text-dim);margin-bottom:1.5rem;font-size:0.9rem;">Ingresa la contraseña del panel</p>
+    <input type="password" id="admin-pass" placeholder="Contraseña">
+    <button onclick="checkAdminPass()">Entrar</button>
+    <div class="error" id="admin-error">Contraseña incorrecta</div>
+    <p style="margin-top:1rem;color:var(--muted);font-size:0.8rem;">Panel de administración • Julio Zuñiga</p>
+  </div>
+</div>
+  
   <div class="app">
     <!-- Sidebar -->
     <aside class="sidebar">
@@ -755,6 +822,34 @@
   </div>
 
   <script>
+    // ============ Protección del admin ============
+const ADMIN_PASSWORD = 'JAZP1234'; // <-- CAMBIA ESTA CONTRASEÑA
+
+function checkAdminPass() {
+  const input = document.getElementById('admin-pass').value;
+  const error = document.getElementById('admin-error');
+  if (input === ADMIN_PASSWORD) {
+    sessionStorage.setItem('admin_auth', 'true');
+    document.getElementById('admin-login').style.display = 'none';
+  } else {
+    error.style.display = 'block';
+    document.getElementById('admin-pass').value = '';
+  }
+}
+
+// Al cargar la página, verificar si ya inició sesión
+document.addEventListener('DOMContentLoaded', () => {
+  if (!sessionStorage.getItem('admin_auth')) {
+    document.getElementById('admin-login').style.display = 'flex';
+  } else {
+    document.getElementById('admin-login').style.display = 'none';
+  }
+});
+
+// Permitir entrar presionando Enter
+document.getElementById('admin-pass').addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') checkAdminPass();
+});
     /* ============ Estado inicial (contenido por defecto ============ */
     const defaultState = {
       hero: {
