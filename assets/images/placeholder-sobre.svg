@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#171717"/>
+  <circle cx="200" cy="160" r="70" fill="#6366f1"/>
+  <rect x="140" y="240" width="120" height="120" rx="12" fill="#27272a"/>
+  <text x="200" y="310" font-family="Arial" font-size="16" fill="#a1a1aa" text-anchor="middle">Perfil 3D</text>
+</svg>
